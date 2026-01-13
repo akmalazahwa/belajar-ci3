@@ -6,8 +6,7 @@ class Migration_Create_users extends CI_Migration {
     {
         $this->dbforge->add_field(array(
             'id' => array(
-                'type' => 'INT',
-                'constraint' => 11,
+                'type' => 'BIGINT',
                 'auto_increment' => TRUE
             ),
             'name' => array(

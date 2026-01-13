@@ -1,12 +1,10 @@
 <?php
-// Component Properties
-$active = isset($active) ? $active : false;
-$icon = isset($icon) ? $icon : '';
-$href = isset($href) ? $href : '#';
-$label = isset($label) ? $label : '';
-$classes = isset($classes) ? $classes : '';
+$active = $active ?? false;
+$icon = $icon ?? '';
+$href = $href ?? '#';
+$label = $label ?? '';
+$classes = $classes ?? '';
 
-// Default classes based on active state
 $baseClasses = 'flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition duration-200';
 $activeClasses = 'bg-blue-100 text-blue-600';
 $inactiveClasses = 'text-gray-700 hover:bg-blue-50 hover:text-blue-600';
