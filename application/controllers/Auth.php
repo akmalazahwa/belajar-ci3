@@ -5,21 +5,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  * @property CI_Input $input
  * @property CI_Session $session
  * @property User $User
+ * @property CI_DB_query_builder $db
  */
 class Auth extends CI_Controller {
-
-    private $baseUrl;
-
-    public function __construct()
-    {
-        parent::__construct();
-        $this->baseUrl = isset($_ENV['BASE_URL']) ? $_ENV['BASE_URL'] : '';
-    }
-
     public function login()
     {
         if ($this->session->userdata('logged_in')) {
-            redirect($this->baseUrl);
+            redirect(base_url('/'));
         }
 
         $data = [
@@ -47,8 +39,9 @@ class Auth extends CI_Controller {
             ];
             $this->session->set_userdata($session_data);
 
-            redirect($this->baseUrl);
+            redirect(base_url());
         } else {
+            $this->session->set_flashdata('error','Invalid email or password.');
             $this->load->view('auth/login', ['error' => 'Invalid email or password.']);
         }
     }
@@ -56,7 +49,7 @@ class Auth extends CI_Controller {
     public function register()
     {
         if ($this->session->userdata('logged_in')) {
-            redirect($this->baseUrl);
+            redirect(base_url('/'));
         }
 
         $this->load->view('auth/register');
@@ -72,16 +65,23 @@ class Auth extends CI_Controller {
             'password' => password_hash($this->input->post('password'), PASSWORD_BCRYPT),
             'role' => 'user'
         ];
+        $inserted = $this->User->create($data);
 
-        $session_data = [
-            'email' => $data['email'],
-            'name' => $data['name'],
-            'logged_in' => true
-        ];
-        $this->session->set_userdata($session_data);
+        if ($inserted) {
+            $user_id = $this->db->insert_id();
 
-        $this->User->create($data);
-        redirect($this->baseUrl);
+            $session_data = [
+                'user_id' => $user_id,
+                'email' => $data['email'],
+                'name' => $data['name'],
+                'logged_in' => true
+            ];
+            $this->session->set_userdata($session_data);
+            redirect(base_url('/'));
+        } else {
+            $this->session->set_flashdata('error','Registration failed. Please try again.');
+            $this->load->view('auth/register', ['error' => 'Registration failed. Please try again.']);
+        }
     }
 
     public function logout()

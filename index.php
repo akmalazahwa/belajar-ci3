@@ -4,7 +4,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->safeLoad();
 
-defined('ENVIRONMENT', $_ENV['APP_ENV'] ?? 'production');
+define('ENVIRONMENT', $_ENV['APP_ENV'] ?? 'production');
 
 
 /**

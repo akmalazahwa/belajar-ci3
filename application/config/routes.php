@@ -58,3 +58,10 @@ $route['logout'] = 'auth/logout';
 $route['register'] = 'auth/register';
 $route['login_action']['POST'] = 'auth/login_action';
 $route['register_action']['POST'] = 'auth/register_action';
+
+$route['profile'] = 'UserController/profile';
+$route['profile_update']['POST'] = 'UserController/profile_update';
+
+$route['admin/dashboard'] = 'AdminController/index';
+
+$route['admin/users'] = 'AdminController/users';

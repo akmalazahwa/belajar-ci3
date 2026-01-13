@@ -1,4 +1,4 @@
-<nav class="bg-white shadow-md">
+<nav class="top-0 z-50 sticky bg-white border-b border-gray-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center">
@@ -14,10 +14,14 @@
                     <?php if ($this->session->userdata('logged_in')): ?>
                         <div class="relative">
                             <button type="button" class="flex items-center text-gray-700 mr-4 hover:text-blue-600 transition font-semibold" onclick="toggleDropdown(event)">
-                                <span class="mr-2"><?php echo $this->session->userdata('name'); ?></span>
                                 <svg id="dropdown-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z" clip-rule="evenodd" />
                                 </svg>
+                                <div class="flex flex-col items-end ml-2">
+                                    <p class="mr-2"><?php echo $this->session->userdata('name'); ?></p>
+                                    <p class="mr-2 text-xs text-gray-500"><?php echo $this->session->userdata('email'); ?></p>
+                                </div>
+                                <img src="<?php echo $this->session->userdata('image_path') ?? base_url('assets/images/profiles/default.png') ?>" alt="profile" class="w-8 h-8 rounded-full object-cover mr-3 border">
                             </button>
                             <div id="dropdown" class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg hidden text-sm">
                                 <a href="profile" class="flex justify-between items-center block px-4 py-2 text-gray-700 hover:bg-blue-50 rounded-t-lg">
@@ -50,7 +54,7 @@
     </nav>
 
 <style>
-    #dropdown-icon { transition: transform .5s ease; transform-origin: center; }
+    #dropdown-icon { transition: transform .3s ease; transform-origin: center; }
     #dropdown-icon.rotated { transform: rotate(180deg); }
 </style>
 

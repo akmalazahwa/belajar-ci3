@@ -1,7 +1,8 @@
-<?php
-// Include layout header
-$this->load->view('layout/header', array('title' => isset($title) ? $title : 'Home'));
-?>
+<head>
+    <title><?php echo (isset($title) ? $title : 'Home') . ' - ' . $_ENV['APP_NAME']; ?></title>
+</head>
+
+<?php $this->load->view('layout/header', array('title' => isset($title) ? $title : 'Home')); ?>
 
 <!-- Hero Section -->
 <section class="mb-12">
